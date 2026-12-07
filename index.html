@@ -162,13 +162,20 @@ textarea.in{min-height:70px;resize:vertical}
   .gauge svg{width:96px;height:96px}
 }
 /* ---------- login / sesión ---------- */
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#e7e2de;padding:20px}
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e7e2de;padding:20px}
 .login-card{background:#FFFDF5;border:1px solid #e5ddc9;border-radius:22px;padding:26px 22px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
 .login-card img{height:84px;width:auto;margin:0 auto 6px;display:block}
 .login-card h1{font-size:19px;margin:6px 0 2px}
 .login-card p{color:#6f6656;font-size:13px;margin:0 0 16px}
 .login-card .in{text-align:left}
 .login-err{color:#b91c1c;font-size:13px;font-weight:700;min-height:18px;margin:6px 0}
+.credit{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.credit-top{font-family:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.04em;line-height:1.1}
+.credit-row{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:2px}
+.credit img{height:38px;width:auto;display:block}
+.credit-visuals{font-family:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;font-style:normal;font-weight:600;font-size:16px;letter-spacing:.03em;line-height:1}
+.login-credit{margin-top:16px;color:#2b2b2b}
+.app-credit{padding:18px 10px 24px;color:#6f6656}
 .userbox{display:flex;align-items:center;gap:10px;background:#f7f2e4;border:1px solid #e5ddc9;border-radius:14px;padding:10px;margin:0 6px 12px}
 .userbox .av{width:40px;height:40px;border-radius:50%;background:#760017;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .userbox b{display:block;font-size:14px}
@@ -220,6 +227,7 @@ textarea.in{min-height:70px;resize:vertical}
       <button class="btn" id="frBtn">Crear cuenta de supervisor</button>
     </div>
   </div>
+  <div class="credit login-credit"><div class="credit-top">Diseño de</div><div class="credit-row"><img src="assets/logo-jm.png" alt="JM"><span class="credit-visuals">Visual</span></div></div>
 </div>
 <div class="app" id="appView" style="display:none">
   <header class="topbar">
@@ -240,6 +248,7 @@ textarea.in{min-height:70px;resize:vertical}
   </nav>
 
   <main id="main"></main>
+  <footer class="credit app-credit"><div class="credit-top">Diseño de</div><div class="credit-row"><img src="assets/logo-jm.png" alt="JM"><span class="credit-visuals">Visual</span></div></footer>
   <button class="fab" id="fabBtn" title="Nueva orden">+</button>
   <div class="toast" id="toast"></div>
 </div>
