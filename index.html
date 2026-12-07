@@ -417,19 +417,15 @@ function misOrdenesCliente(){
   return ordenes.filter(o=>(o.cliente||'').toLowerCase()===n);
 }
 function seedDemo(){
-  /* Sin usuarios de prueba: la primera vez la app pide crear la cuenta del supervisor,
-     y el supervisor crea las cuentas de técnicos y clientes desde Config.
-     Migración: si este dispositivo ya tenía usuarios de prueba de una versión anterior,
-     se eliminan para que ya no se pueda entrar con ellos. */
-  if(sistema.usuarios&&sistema.usuarios.length){
-    const quitados=sistema.usuarios.filter(u=>u.demo);
-    if(quitados.length){
-      let sesGuardado=null;try{sesGuardado=localStorage.getItem(KEY_SES)}catch(e){}
-      sistema.usuarios=sistema.usuarios.filter(u=>!u.demo);
-      saveSistema();
-      if(sesGuardado&&quitados.some(u=>u.usuario===sesGuardado)){try{localStorage.removeItem(KEY_SES)}catch(e){}}
-    }
-    if(sistema.usuarios.length)return;
+  /* Cuentas de prueba para ingresar (se cambian después desde dentro de la app del supervisor).
+     En la pantalla de inicio no se muestra ningún aviso de ellas. Solo se siembran
+     cuando no hay ningún usuario. */
+  if(!sistema.usuarios||!sistema.usuarios.length){
+    sistema.usuarios=[
+      {usuario:'supervisor',nombre:'Supervisor Demo',rol:'supervisor',pass:hashPw('supervisor','demo123'),demo:true,creado:new Date().toISOString()},
+      {usuario:'tecnico',nombre:'Carlos Méndez',rol:'tecnico',pass:hashPw('tecnico','demo123'),demo:true,empleadoId:1,creado:new Date().toISOString()},
+      {usuario:'cliente',nombre:'Cliente Demo',rol:'cliente',pass:hashPw('cliente','demo123'),demo:true,clienteNombre:'Cliente Demo',creado:new Date().toISOString()}
+    ];
   }
   if(!sistema.clientes.some(c=>c.nombre==='Cliente Demo'))sistema.clientes.unshift({id:uid(),nombre:'Cliente Demo',telefono:'81 0000 0000',vehiculo:'Sedán Demo'});
   if(!ordenes.length){
