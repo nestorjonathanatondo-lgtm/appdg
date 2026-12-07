@@ -177,6 +177,16 @@ textarea.in{min-height:70px;resize:vertical}
 .credit-visuals{font-family:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;font-style:normal;font-weight:600;font-size:16px;letter-spacing:.03em;line-height:1}
 .login-credit{margin-top:16px;color:#2b2b2b}
 .app-credit{padding:18px 10px 24px;color:#6f6656}
+/* ---------- intro / pantalla de inicio ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#e7e2de;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:24vh;transition:opacity .5s ease}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .intro-logo{width:200px;max-width:70vw;height:auto;display:block}
+#intro .intro-bar{width:180px;max-width:60vw;height:6px;border-radius:99px;background:#ddd5c2;overflow:hidden;margin:26px 0 22px}
+#intro .intro-bar i{display:block;height:100%;width:40%;border-radius:99px;background:#760017;animation:introbar 1.1s ease-in-out infinite}
+@keyframes introbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#intro .intro-jm{display:flex;align-items:center;gap:8px}
+#intro .intro-jm img{height:44px;width:auto;display:block}
+#intro .intro-jm span{font-family:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;font-style:normal;font-weight:600;font-size:18px;letter-spacing:.03em;color:#2b2b2b;line-height:1}
 .userbox{display:flex;align-items:center;gap:10px;background:#f7f2e4;border:1px solid #e5ddc9;border-radius:14px;padding:10px;margin:0 6px 12px}
 .userbox .av{width:40px;height:40px;border-radius:50%;background:#760017;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .userbox b{display:block;font-size:14px}
@@ -203,6 +213,11 @@ textarea.in{min-height:70px;resize:vertical}
 </style>
 </head>
 <body>
+<div id="intro">
+  <img class="intro-logo" src="assets/dg-logo-oficial.png" alt="D&amp;G Automotriz">
+  <div class="intro-bar"><i></i></div>
+  <div class="intro-jm"><img src="assets/logo-jm.png" alt="JM"><span>Visual</span></div>
+</div>
 <div class="login-wrap" id="loginView" style="display:none">
   <div class="login-card">
     <img src="assets/dg-logo-oficial.png" alt="D&amp;G Automotriz">
@@ -1546,6 +1561,12 @@ on('lgBtn','click',doLogin);
 on('frBtn','click',crearSupervisor);
 on('lgPass','keydown',e=>{if(e.key==='Enter')doLogin()});
 initAuth();
+/* Intro: se muestra al cargar y se retira sola para revelar el inicio de sesión */
+setTimeout(function(){
+  var it=document.getElementById('intro');if(!it)return;
+  it.classList.add('hide');
+  setTimeout(function(){it.style.display='none'},520);
+},1400);
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});}
