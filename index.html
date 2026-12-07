@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#760017">
+<link rel="manifest" href="./manifest.json">
 <title>D&amp;G Automotriz — Sistema de Gestión</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -1545,6 +1546,9 @@ on('lgBtn','click',doLogin);
 on('frBtn','click',crearSupervisor);
 on('lgPass','keydown',e=>{if(e.key==='Enter')doLogin()});
 initAuth();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});}
 </script>
 </body>
 </html>
